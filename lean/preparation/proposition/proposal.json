@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There are finitely many states, at least two, with real energies $E_i$.",
+      "id": "state-space",
+      "lean_fragment": "∀ (N : ℕ) (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (E : Fin N → ℝ) (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ) (k : ℕ) (m : ℝ),\n    2 ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The neighbourhood relation is symmetric and has no loops, and every state $j$ has $d_j=|\\mathcal N(j)|\\ge 1$ neighbours. Adjacent states have equal degrees, which is the detailed-balance condition with respect to the Gibbs distribution for the proposal and acceptance rules in Eqs. (31)–(32).",
+      "id": "neighbourhood-and-balance",
+      "lean_fragment": "(∀ i j, A i j → A j i) →\n    (∀ i, ¬ A i i) →\n    (∀ j, 1 ≤ annealingDegree A j) →\n    (∀ i j, A i j → annealingDegree A i = annealingDegree A j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Other off-diagonal entries are zero, and $P_{jj}(b)=1-\\sum_{i\\ne j}P_{ij}(b)$.",
+      "id": "glauber-transition",
+      "lean_fragment": "if i = j then 1 - ∑ l, annealingEdgeWeight A E b l j\n    else annealingEdgeWeight A E b i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inverse-temperature schedule $(\\beta_t)_{t\\ge 0}$ is positive and strictly increasing. The probability vectors satisfy $p(0)=\\gamma(\\beta_0)$ and $p(t+1)=P(\\beta_{t+1})p(t)$ for every $t\\ge 0$.",
+      "id": "cooling-and-trajectory",
+      "lean_fragment": "(∀ t, 0 < β t) →\n    StrictMono β →\n    annealingRun A E β p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a step with $E'_p\\le E_p$, $E_p\\ge E_\\gamma\\ge E'_\\gamma$, and $E'_\\gamma\\ne E_p$, set",
+      "id": "energy-rate",
+      "lean_fragment": "(annealingMeanEnergy E (p (k + 1)) - annealingMeanEnergy E (p k)) /\n    (annealingMeanEnergy E (annealingGibbs E (β (k + 1))) - annealingMeanEnergy E (p k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_2(P)$ be the second largest eigenvalue counted with multiplicity.",
+      "id": "second-eigenvalue",
+      "lean_fragment": "(P.charpoly.roots.sort (fun x y : ℝ => y ≤ x)).getD 1 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tau_{\\mathrm{rel}}(P)\\le \\tau_{\\mathrm{rel}}(P^{\\mathrm{PS}})\n\\quad\\Longrightarrow\\quad\n\\mu\\ge m",
+      "id": "relaxation-order",
+      "lean_fragment": "P.charpoly.Splits →\n    0 < m →\n    m ≤ 1 →\n    0 < 1 - annealingSecondEigenvalue P →\n    1 / (1 - annealingSecondEigenvalue P) ≤ 1 / m →\n    m ≤ annealingEnergyRate E β p k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-342cdb6ea5547ab7fb78a23ad9f5a728ba225deb",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the pointwise implication in Eq. (50) on its finite relaxation-time domain. The four-state TrureTuring counterexample yields a Lean disproof of the frozen proposition.",
+      "credit": "Yutong Luo, Yi-Zheng Zhen, Xiangjing Liu, Daniel Ebler and Oscar Dahlsten posed Eq. (50) in arXiv:2311.10424v1 (2023) and proved the partial-swap spectrum in Proposition 2. TrureTuring provided the later counterexample.",
+      "motivation": "The authors use a spectral comparison between Glauber annealing and partial swap to obtain an energy-rate comparison for their annealing performance bound.",
+      "statement": "In Glauber simulated annealing, write $P=P(\\beta_{k+1})$ for the transition from step $k$ to step $k+1$. Let $E_p,E'_p$ be the mean energies of $p(k),p(k+1)$ and let $E_\\gamma,E'_\\gamma$ be the mean energies of the Gibbs distributions at those two steps. At a step with $E'_p\\le E_p$, $E_p\\ge E_\\gamma\\ge E'_\\gamma$, and $E'_\\gamma\\ne E_p$, set\n$$\n\\mu=\\frac{E'_p-E_p}{E'_\\gamma-E_p}.\n$$\nLet $\\lambda_2(P)$ be the second largest eigenvalue counted with multiplicity. For a partial swap of rate $m=\\mu^{\\mathrm{PS}}\\in(0,1]$ toward the same next Gibbs distribution, Proposition 2 gives $\\lambda_2(P^{\\mathrm{PS}})=1-m$. On the domain $1-\\lambda_2(P)>0$, define $\\tau_{\\mathrm{rel}}(P)=1/(1-\\lambda_2(P))$ and $\\tau_{\\mathrm{rel}}(P^{\\mathrm{PS}})=1/m$.\n\nDoes the implication\n$$\n\\tau_{\\mathrm{rel}}(P)\\le \\tau_{\\mathrm{rel}}(P^{\\mathrm{PS}})\n\\quad\\Longrightarrow\\quad\n\\mu\\ge m\n$$\nhold at every such step of every run satisfying the assumptions below and for every such $m$?",
+      "title": "Luo–Zhen–Liu–Ebler–Dahlsten Conjecture on Relaxation-Time Order in Glauber Annealing (Eq. 50)"
+    },
+    "zh": {
+      "contribution": "Lean 目标在弛豫时间有限的定义域内表达式 (50) 的逐步蕴含。TrureTuring 的四态反例给出冻结命题的形式化否证。",
+      "credit": "Yutong Luo、Yi-Zheng Zhen、Xiangjing Liu、Daniel Ebler 与 Oscar Dahlsten 在 2023 年预印本 arXiv:2311.10424v1 提出式 (50)，并在命题 2 证明部分交换的谱。后续四态反例归功于 TrureTuring。",
+      "motivation": "作者用 Glauber 退火和部分交换之间的谱比较推断能量弛豫速率的次序，进而推导退火表现界。",
+      "statement": "在 Glauber 模拟退火中，记 $P=P(\\beta_{k+1})$ 为从第 $k$ 步到第 $k+1$ 步的转移矩阵。记 $E_p,E'_p$ 为 $p(k),p(k+1)$ 的平均能量，记 $E_\\gamma,E'_\\gamma$ 为相应两步的 Gibbs 分布的平均能量。在满足 $E'_p\\le E_p$、$E_p\\ge E_\\gamma\\ge E'_\\gamma$ 和 $E'_\\gamma\\ne E_p$ 的一步，定义\n$$\n\\mu=\\frac{E'_p-E_p}{E'_\\gamma-E_p}.\n$$\n记 $\\lambda_2(P)$ 为按重数计的第二大特征值。向同一个下一步 Gibbs 分布进行速率为 $m=\\mu^{\\mathrm{PS}}\\in(0,1]$ 的部分交换时，命题 2 给出 $\\lambda_2(P^{\\mathrm{PS}})=1-m$。在 $1-\\lambda_2(P)>0$ 时，定义 $\\tau_{\\mathrm{rel}}(P)=1/(1-\\lambda_2(P))$ 和 $\\tau_{\\mathrm{rel}}(P^{\\mathrm{PS}})=1/m$。\n\n对满足下列假设的任意退火轨迹、其中任意符合上述条件的一步以及任意这样的 $m$，是否总有\n$$\n\\tau_{\\mathrm{rel}}(P)\\le \\tau_{\\mathrm{rel}}(P^{\\mathrm{PS}})\n\\quad\\Longrightarrow\\quad\n\\mu\\ge m \\, ?\n$$",
+      "title": "Luo、Zhen、Liu、Ebler 与 Dahlsten 的 Glauber 退火弛豫时间排序猜想（式 (50)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044818-1E91-GlauberAnnealingRelaxationOrderEq50",
+  "review_scope": {
+    "boundary_cases": "The proposition uses the finite-time definition with positive denominators, and counts eigenvalues with multiplicity. The paper prints weak energy descent after Eq. (46). The witness also satisfies the strict positive-rate reading.",
+    "correspondence": {
+      "conclusion": "When 1/(1−λ₂(P)) ≤ 1/m, the conjectured conclusion is m ≤ μ.",
+      "correspondence": "The paper's destination and source indices, next-step temperature, energy quotient, eigenvalue ordering and weak inequalities agree with the frozen manuscript, its bilingual publication text and the Lean proposition.",
+      "definitions": "The energy is a probability-weighted sum. The Glauber matrix uses Gibbs acceptance with the source column degree and the residual diagonal. The partial-swap time follows from the spectrum in Proposition 2.",
+      "hypotheses": "Finite state space of at least two states, simple symmetric positive-degree neighbourhoods with Gibbs detailed balance, thermal start, strictly positive increasing inverse temperatures, the stated energy order, nonzero energy denominator, real spectrum, admissible partial-swap rate and finite relaxation time.",
+      "reviewer": "site-review-M-p8NJDiIHQ7d9lozrYTAGD97LX8fWaV3mHpmo6DaSw",
+      "scope": "Equation (50) is the general comparison for every admissible m at a qualifying step. Equation (39) treats activity, Eq. (41) treats neighbourhood passivity, and Eqs. (56) and (58) select particular rates. Section IV.G asks about optimality of the Eq. (58) choice.",
+      "source_statement": "arXiv:2311.10424v1, §IV.C p. 8, Eq. (50) and Proposition 2. See §IV.A p. 5 for Eqs. (30)–(32) and §IV.C p. 7 for Eqs. (43)–(46) and Proposition 1."
+    },
+    "dependencies": "The target uses Mathlib's real exponential, multiset sort, polynomial splitting and matrix characteristic polynomial. Proposition 2 gives the partial-swap spectral identity.",
+    "domains": "Finite real-energy state spaces with Gibbs-reversible Glauber updates and a cooling run from equilibrium, with rates m ∈ (0,1] toward the same next Gibbs distribution.",
+    "nonvacuity": "At k = 1 of the four-state cycle with energies (0,1,1,2) and exp β = 2,32,33,34,…, m = 5/32 satisfies the spectral premise while μ = 2673903/17337104 is smaller.",
+    "preparer": "site-publication-342cdb6ea5547ab7fb78a23ad9f5a728ba225deb",
+    "reviewer": "site-review-M-p8NJDiIHQ7d9lozrYTAGD97LX8fWaV3mHpmo6DaSw",
+    "source_sha256": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55",
+    "target_digest": "4286ae60ef45502fe70ff7e267f04be045dc4714e842395533be228b5d1d8ec0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yutong Luo",
+      "Yi-Zheng Zhen",
+      "Xiangjing Liu",
+      "Daniel Ebler",
+      "Oscar Dahlsten"
+    ],
+    "locator": "arXiv:2311.10424v1. §IV.C, Eq. (50) and Proposition 2, p. 8. The dynamics are in §IV.A, Eqs. (30)–(32), p. 5. The partial swap and the energy hypotheses are in §IV.C, Eqs. (43)–(46) and Proposition 1, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Luo, Zhen, Liu, Ebler and Dahlsten posed the implication as Eq. (50) and proved the partial-swap eigenvalue identity in Proposition 2. TrureTuring's GlauberRelaxationOrderRefutation.result gives a Lean-checked counterexample on a four-state cycle with rate 5/32.",
+    "revision": "342cdb6ea5547ab7fb78a23ad9f5a728ba225deb",
+    "sha256": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55"
+  },
+  "source_digest": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55",
+  "sources": {
+    "README.md": {
+      "sha256": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Splits\nimport Mathlib.Analysis.Complex.Exponential\nimport Mathlib.Data.Multiset.Sort\nimport Mathlib.LinearAlgebra.Matrix.Charpoly.Basic\n\nopen scoped BigOperators\n\ndef annealingDegree {N : ℕ} (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (j : Fin N) : ℕ :=\n  (Finset.univ.filter (fun i => A i j)).card\n\nnoncomputable def annealingGibbs {N : ℕ} (E : Fin N → ℝ) (b : ℝ) : Fin N → ℝ :=\n  fun i => Real.exp (-b * E i) / ∑ j, Real.exp (-b * E j)\n\nnoncomputable def annealingEdgeWeight {N : ℕ} (A : Fin N → Fin N → Prop)\n    [DecidableRel A] (E : Fin N → ℝ) (b : ℝ) : Matrix (Fin N) (Fin N) ℝ :=\n  Matrix.of fun i j =>\n    if A i j then\n      annealingGibbs E b i /\n        ((annealingDegree A j : ℝ) * (annealingGibbs E b i + annealingGibbs E b j))\n    else 0\n\nnoncomputable def annealingGlauber {N : ℕ} (A : Fin N → Fin N → Prop)\n    [DecidableRel A] (E : Fin N → ℝ) (b : ℝ) : Matrix (Fin N) (Fin N) ℝ :=\n  Matrix.of fun i j =>\n    if i = j then 1 - ∑ l, annealingEdgeWeight A E b l j\n    else annealingEdgeWeight A E b i j\n\ndef annealingRun {N : ℕ} (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (E : Fin N → ℝ) (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ) : Prop :=\n  (∀ t, (∀ i, 0 ≤ p t i) ∧ ∑ i, p t i = 1) ∧\n  p 0 = annealingGibbs E (β 0) ∧\n  (∀ t, p (t + 1) = (annealingGlauber A E (β (t + 1))).mulVec (p t))\n\nnoncomputable def annealingMeanEnergy {N : ℕ} (E p : Fin N → ℝ) : ℝ :=\n  ∑ i, E i * p i\n\nnoncomputable def annealingEnergyRate {N : ℕ} (E : Fin N → ℝ) (β : ℕ → ℝ)\n    (p : ℕ → Fin N → ℝ) (k : ℕ) : ℝ :=\n  (annealingMeanEnergy E (p (k + 1)) - annealingMeanEnergy E (p k)) /\n    (annealingMeanEnergy E (annealingGibbs E (β (k + 1))) - annealingMeanEnergy E (p k))\n\n/-- Under real splitting and at least two states, the second root in descending order,\ncounted with its algebraic multiplicity. -/\nnoncomputable def annealingSecondEigenvalue {N : ℕ}\n    (P : Matrix (Fin N) (Fin N) ℝ) : ℝ :=\n  (P.charpoly.roots.sort (fun x y : ℝ => y ≤ x)).getD 1 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (A : Fin N → Fin N → Prop) [DecidableRel A]\n    (E : Fin N → ℝ) (β : ℕ → ℝ) (p : ℕ → Fin N → ℝ) (k : ℕ) (m : ℝ),\n    2 ≤ N →\n    (∀ i j, A i j → A j i) →\n    (∀ i, ¬ A i i) →\n    (∀ j, 1 ≤ annealingDegree A j) →\n    (∀ i j, A i j → annealingDegree A i = annealingDegree A j) →\n    (∀ t, 0 < β t) →\n    StrictMono β →\n    annealingRun A E β p →\n    annealingMeanEnergy E (p (k + 1)) ≤ annealingMeanEnergy E (p k) →\n    annealingMeanEnergy E (annealingGibbs E (β k)) ≤ annealingMeanEnergy E (p k) →\n    annealingMeanEnergy E (annealingGibbs E (β (k + 1))) ≤\n      annealingMeanEnergy E (annealingGibbs E (β k)) →\n    annealingMeanEnergy E (annealingGibbs E (β (k + 1))) ≠ annealingMeanEnergy E (p k) →\n    let P := annealingGlauber A E (β (k + 1))\n    P.charpoly.Splits →\n    0 < m →\n    m ≤ 1 →\n    0 < 1 - annealingSecondEigenvalue P →\n    1 / (1 - annealingSecondEigenvalue P) ≤ 1 / m →\n    m ≤ annealingEnergyRate E β p k\n",
+    "state": "preparing",
+    "target_digest": "4286ae60ef45502fe70ff7e267f04be045dc4714e842395533be228b5d1d8ec0"
+  },
+  "target_id": "proposition"
+}

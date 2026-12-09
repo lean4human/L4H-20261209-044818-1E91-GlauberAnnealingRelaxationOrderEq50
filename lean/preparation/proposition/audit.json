@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Repeated energies are allowed. The energy denominator premise deals with a constant-energy landscape.",
+      "clause": "state-space",
+      "conclusion": "The implication ranges over all these inputs subject to the following premises.",
+      "definitions": "Fin N labels the states and E assigns their real energies.",
+      "dependencies": "The underlying index and scalar types are Fin N and ℝ.",
+      "hypotheses": "Proposition 2 and the comparison of second eigenvalues require at least two states.",
+      "nonvacuity": "The certified four-state example uses energies (0,1,1,2).",
+      "quantifiers": "Every finite state space, real energy assignment, schedule, probability trajectory, step and partial-swap rate is tested.",
+      "scope_and_credit": "Preprint §II p. 2 and §IV.C Proposition 2 p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Irreflexivity excludes a proposed self-jump. The diagonal itself can be positive.",
+      "clause": "neighbourhood-and-balance",
+      "conclusion": "The transition column uses the degree of its source vertex.",
+      "definitions": "The cardinality of the filter of Finset.univ by A i j is the number of destinations from j.",
+      "dependencies": "annealingDegree counts the finite neighbourhood and all these graph premises are explicit.",
+      "hypotheses": "The paper imposes Gibbs detailed balance in §IV.A. Gibbs weights are positive, so the reverse edge exists and equality of the edge fluxes is equivalent to equal endpoint degrees.",
+      "nonvacuity": "The connected four-cycle has degree two at every state.",
+      "quantifiers": "These conditions hold for every state and adjacent pair.",
+      "scope_and_credit": "Preprint Eq. (3), §IV.A Eqs. (31)–(32).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rejections contribute to the diagonal. Equal energies give a Glauber acceptance probability of one half along that edge.",
+      "clause": "glauber-transition",
+      "conclusion": "The diagonal retains the remaining probability and columns sum to one. Each column has dⱼ accepted weights bounded above by 1/dⱼ.",
+      "definitions": "annealingGibbs normalizes exp(−b Eᵢ). On an edge annealingEdgeWeight divides γᵢ by dⱼ(γᵢ+γⱼ), and off edges it returns zero.",
+      "dependencies": "annealingDegree, annealingGibbs and annealingEdgeWeight supply the entries of annealingGlauber.",
+      "hypotheses": "Positive Gibbs weights and positive degrees make the denominators positive. No loop makes the self-edge term in the sum vanish.",
+      "nonvacuity": "The construction includes the degree-two cycle with the transition evaluated at b = log 33.",
+      "quantifiers": "The transition matrix is defined for each inverse temperature and each destination and source pair.",
+      "scope_and_credit": "Preprint §II p. 2 and §IV.A Eqs. (30)–(32), p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Step zero is allowed when the energy and time premises hold. Finite prefixes extend by increasing β beyond the prefix and continuing the stochastic recursion.",
+      "clause": "cooling-and-trajectory",
+      "conclusion": "At step k, p(k+1) uses the transition evaluated at β(k+1).",
+      "definitions": "annealingRun requires nonnegative unit-mass columns, the Gibbs initial column, and mulVec by the next transition.",
+      "dependencies": "annealingRun and Matrix.mulVec implement the probability recursion.",
+      "hypotheses": "Positive temperatures that strictly decrease give positive strictly increasing inverse temperatures.",
+      "nonvacuity": "The witness starts thermal and uses exp β = 2, 32, 33, 34, and so on.",
+      "quantifiers": "All schedule entries and all steps of the probability trajectory satisfy the displayed conditions. The tested k is arbitrary.",
+      "scope_and_credit": "Preprint §IV.A Eq. (30) and prime convention after Eq. (35), §IV.B thermal start and §IV.C Proposition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Under the weak energy convention, E′ₚ = Eₚ gives rate zero if the denominator is defined. The certified counterexample also satisfies strict energy decrease and has positive rate.",
+      "clause": "energy-rate",
+      "conclusion": "The conclusion compares this quotient to the selected partial-swap rate.",
+      "definitions": "annealingMeanEnergy is ∑ᵢ Eᵢqᵢ and the quotient is Eq. (46).",
+      "dependencies": "annealingMeanEnergy, annealingGibbs and explicit premises on the four values.",
+      "hypotheses": "The explicit weak energy comparisons follow the displayed assumptions after Eq. (46), and E′γ ≠ Eₚ excludes a vanishing denominator. The authors describe the intended rate as positive.",
+      "nonvacuity": "The witness has Eₚ = 2737/6765, E′ₚ = 17612741/50142180, Eγ = 2/33 and E′γ = 1/17.",
+      "quantifiers": "The four mean energies are evaluated at the currently tested step and its successor.",
+      "scope_and_credit": "Preprint §II Eq. (1), §IV.C Eq. (46) and Proposition 1, p. 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list fallback is unreachable on this domain. Repeated eigenvalues retain their positions. The positive gap condition puts the time comparison in the finite relaxation-time domain.",
+      "clause": "second-eigenvalue",
+      "conclusion": "With splitting and N ≥ 2 the entry at index 1 exists and equals λ₂(P).",
+      "definitions": "The real characteristic roots retain algebraic multiplicity and are sorted in descending order.",
+      "dependencies": "Matrix.charpoly, Polynomial.roots, Polynomial.Splits and Multiset.sort.",
+      "hypotheses": "Detailed balance makes D⁻¹ᐟ² P D¹ᐟ² symmetric for D the diagonal Gibbs weights. The explicit splitting premise expresses its real spectrum.",
+      "nonvacuity": "The four-cycle has λ₂(P) = 1/2 + √(64/545) < 27/32.",
+      "quantifiers": "The second eigenvalue is evaluated for the next-step Glauber matrix of each tested step.",
+      "scope_and_credit": "Preprint §IV.C, relaxation-time definition before Eq. (50), p. 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The complete swap m = 1 is included, and equality is permitted in the time comparison. The condition 1−λ₂(P)>0 restricts the assertion to finite Glauber relaxation times.",
+      "clause": "relaxation-order",
+      "conclusion": "Eq. (50) asks whether the shorter Glauber relaxation time implies m ≤ μ.",
+      "definitions": "The partial swap with the next Gibbs column has eigenvalues 1 and 1−m by Proposition 2, so its relaxation time is 1/m.",
+      "dependencies": "Proposition 2, the exact target definitions, and cross-multiplication of two positive reciprocals.",
+      "hypotheses": "Both denominators are positive. The literal time inequality is equivalent to m ≤ 1−λ₂(P).",
+      "nonvacuity": "At k = 1, m = 5/32 is below the gap and above μ = 2673903/17337104.",
+      "quantifiers": "Quantified over every partial-swap rate m in (0,1] and each qualifying step of every admissible trajectory.",
+      "scope_and_credit": "Luo, Zhen, Liu, Ebler and Dahlsten, §IV.C Eq. (50) and Proposition 2. The later TrureTuring refutation concerns an admissible rate in this comparison. Eq. (56) supplies a particular rate for a separate comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b2851f87cf1cfd371d545501a69eaf42bd0193b3d5872e145926a4b18d0e599",
+  "repository": "lean4human/L4H-20261209-044818-1E91-GlauberAnnealingRelaxationOrderEq50",
+  "reviewer_operation": "site-review-M-p8NJDiIHQ7d9lozrYTAGD97LX8fWaV3mHpmo6DaSw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the local arXiv:2311.10424v1 PDF with the frozen manuscript and byte-verified Target.lean. The anchors cover the finite state space, detailed balance, transition, schedule and thermal start, energy quotient and domain, real second eigenvalue, partial-swap spectrum, and both sides of Eq. (50). In the column dynamics detailed balance gives equality of degrees at the ends of each edge. The Gibbs similarity explains splitting. Both relaxation times in the target are finite, and cross-multiplication recovers the upstream gap premise. The source labels Eq. (50) a conjecture and provides numerical evidence in §IV.G. Proposition 2 supplies the partial-swap spectral identity. The bibliographic journal DOI accompanies the verified preprint locator.",
+  "source_digest": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55",
+  "target_id": "proposition"
+}
