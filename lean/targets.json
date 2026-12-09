@@ -24,6 +24,30 @@
           "value": "第 IV.C 节用此蕴含式把谱比较转换为能量弛豫速率的比较，再用于推导退火表现界。猜想要求这一比较对满足前提的所有部分交换速率成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The proposition uses the finite-time definition with positive denominators, and counts eigenvalues with multiplicity. The paper prints weak energy descent after Eq. (46). The witness also satisfies the strict positive-rate reading.",
+        "correspondence": {
+          "conclusion": "When 1/(1−λ₂(P)) ≤ 1/m, the conjectured conclusion is m ≤ μ.",
+          "correspondence": "The paper's destination and source indices, next-step temperature, energy quotient, eigenvalue ordering and weak inequalities agree with the frozen manuscript, its bilingual publication text and the Lean proposition.",
+          "definitions": "The energy is a probability-weighted sum. The Glauber matrix uses Gibbs acceptance with the source column degree and the residual diagonal. The partial-swap time follows from the spectrum in Proposition 2.",
+          "hypotheses": "Finite state space of at least two states, simple symmetric positive-degree neighbourhoods with Gibbs detailed balance, thermal start, strictly positive increasing inverse temperatures, the stated energy order, nonzero energy denominator, real spectrum, admissible partial-swap rate and finite relaxation time.",
+          "reviewer": "site-review-M-p8NJDiIHQ7d9lozrYTAGD97LX8fWaV3mHpmo6DaSw",
+          "scope": "Equation (50) is the general comparison for every admissible m at a qualifying step. Equation (39) treats activity, Eq. (41) treats neighbourhood passivity, and Eqs. (56) and (58) select particular rates. Section IV.G asks about optimality of the Eq. (58) choice.",
+          "source_statement": "arXiv:2311.10424v1, §IV.C p. 8, Eq. (50) and Proposition 2. See §IV.A p. 5 for Eqs. (30)–(32) and §IV.C p. 7 for Eqs. (43)–(46) and Proposition 1."
+        },
+        "dependencies": "The target uses Mathlib's real exponential, multiset sort, polynomial splitting and matrix characteristic polynomial. Proposition 2 gives the partial-swap spectral identity.",
+        "domains": "Finite real-energy state spaces with Gibbs-reversible Glauber updates and a cooling run from equilibrium, with rates m ∈ (0,1] toward the same next Gibbs distribution.",
+        "evidence": {
+          "audit_sha256": "414ae1828ff72475bd5a924fa80921b7da77cf5b6e0778fe09042cfb8551b1df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b2851f87cf1cfd371d545501a69eaf42bd0193b3d5872e145926a4b18d0e599"
+        },
+        "nonvacuity": "At k = 1 of the four-state cycle with energies (0,1,1,2) and exp β = 2,32,33,34,…, m = 5/32 satisfies the spectral premise while μ = 2673903/17337104 is smaller.",
+        "preparer": "site-publication-342cdb6ea5547ab7fb78a23ad9f5a728ba225deb",
+        "reviewer": "site-review-M-p8NJDiIHQ7d9lozrYTAGD97LX8fWaV3mHpmo6DaSw",
+        "source_sha256": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55",
+        "target_digest": "4286ae60ef45502fe70ff7e267f04be045dc4714e842395533be228b5d1d8ec0"
+      },
       "source": {
         "authors": [
           "Yutong Luo",
@@ -38,7 +62,7 @@
         "revision": "342cdb6ea5547ab7fb78a23ad9f5a728ba225deb",
         "sha256": "a1355ad712221c1cb946155cce19b78def0603611d6460e16399361e3f929c55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4286ae60ef45502fe70ff7e267f04be045dc4714e842395533be228b5d1d8ec0"
     }
   }
